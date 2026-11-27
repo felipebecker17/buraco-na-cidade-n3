@@ -11,7 +11,7 @@ metadata:
   annotations:
     kubernetes.io/change-cause: "versao inicial 1.0 (kubectl apply -f k8s/)"
 spec:
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 10
   strategy:
     type: RollingUpdate
@@ -58,7 +58,7 @@ spec:
               cpu: 50m        # reserva mínima garantida (base do % do HPA)
               memory: 64Mi
             limits:
-              cpu: 250m       # teto: acima disso o container é "estrangulado"
+              cpu: 150m       # teto: acima disso o container é "estrangulado"
               memory: 128Mi   # acima disso o container é morto (OOMKilled)
           # READINESS: só recebe tráfego quando o MySQL responde
           readinessProbe:
